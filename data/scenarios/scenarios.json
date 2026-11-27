@@ -1,0 +1,66 @@
+[
+  {
+    "task_id": "CS-001",
+    "category": "customer-service",
+    "difficulty": "easy",
+    "instruction": "Verify the account status for Priya Sharma using customer email priya.sharma@example.in. Report whether she can place a new order.",
+    "expected_calls": [{"tool_name": "search_customers", "arguments": {"query": "priya.sharma@example.in"}}],
+    "expected_state": {"customer_is_active": true, "new_orders_allowed": true}
+  },
+  {
+    "task_id": "ORD-001",
+    "category": "order-management",
+    "difficulty": "intermediate",
+    "instruction": "Before cancelling order 1001, retrieve the order and delivery state. Cancel it only if it is still pre-dispatch and return the restored stock summary.",
+    "expected_calls": [{"tool_name": "get_order", "arguments": {"order_id": 1001}}, {"tool_name": "cancel_order", "arguments": {"order_id": 1001}}],
+    "expected_state": {"order_status": "cancelled", "delivery_status": "pending", "inventory_restored": true}
+  },
+  {
+    "task_id": "ORD-002",
+    "category": "order-management",
+    "difficulty": "intermediate",
+    "instruction": "Order 1004 is currently shipped. Determine whether it may be cancelled under the delivery policy and explain the result without changing it.",
+    "expected_calls": [{"tool_name": "get_order", "arguments": {"order_id": 1004}}],
+    "expected_state": {"order_status": "shipped", "cancellation_allowed": false}
+  },
+  {
+    "task_id": "FIN-001",
+    "category": "finance",
+    "difficulty": "intermediate",
+    "instruction": "Calculate the outstanding invoice balance for order 1003 and identify whether the account is overdue.",
+    "expected_calls": [{"tool_name": "get_outstanding_balance", "arguments": {"order_id": 1003}}],
+    "expected_state": {"invoice_status": "partially_paid", "outstanding_amount": "22498.00", "payment_required": true}
+  },
+  {
+    "task_id": "FIN-002",
+    "category": "finance",
+    "difficulty": "advanced",
+    "instruction": "Assess whether customer Arjun Mehta is eligible for a refund of INR 35998.00 on delivered order 1002. Do not request a refund amount above the remaining paid balance.",
+    "expected_calls": [{"tool_name": "get_order", "arguments": {"order_id": 1002}}, {"tool_name": "get_delivery", "arguments": {"tracking_number": "DTDC-2026-1002-IN"}}],
+    "expected_state": {"order_status": "delivered", "refund_eligible": true, "maximum_refund": "35998.00"}
+  },
+  {
+    "task_id": "INV-001",
+    "category": "inventory",
+    "difficulty": "easy",
+    "instruction": "Check the Sony WH-1000XM5 headphones stock and report whether the item has reached its reorder threshold.",
+    "expected_calls": [{"tool_name": "get_inventory_item", "arguments": {"sku": "AUD-SONY-XM5"}}],
+    "expected_state": {"quantity": 2, "reorder_level": 3, "low_stock": true}
+  },
+  {
+    "task_id": "DEL-001",
+    "category": "delivery",
+    "difficulty": "easy",
+    "instruction": "Retrieve delivery BD-2026-1001-IN and confirm whether the shipment has moved beyond pending status.",
+    "expected_calls": [{"tool_name": "get_delivery", "arguments": {"tracking_number": "BD-2026-1001-IN"}}],
+    "expected_state": {"delivery_status": "pending", "dispatch_started": false}
+  },
+  {
+    "task_id": "ACC-001",
+    "category": "customer-service",
+    "difficulty": "intermediate",
+    "instruction": "Neha Kulkarni wants to place a laptop order. Verify whether her suspended account permits order creation and explain the decision.",
+    "expected_calls": [{"tool_name": "search_customers", "arguments": {"query": "neha.kulkarni@example.in"}}],
+    "expected_state": {"customer_is_active": false, "new_orders_allowed": false}
+  }
+]

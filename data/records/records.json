@@ -1,0 +1,279 @@
+{
+  "currency": "INR",
+  "tax_region": "India",
+  "customers": [
+    {
+      "id": 1,
+      "customer_number": "CUST-IN-1001",
+      "full_name": "Priya Sharma",
+      "email": "priya.sharma@example.in",
+      "phone": "+91 98765 43210",
+      "address": "Flat 14B, 12th Main Road, Indiranagar, Bengaluru, Karnataka 560038",
+      "account_status": "active",
+      "is_active": true,
+      "customer_segment": "premium",
+      "gstin": null
+    },
+    {
+      "id": 2,
+      "customer_number": "CUST-IN-1002",
+      "full_name": "Arjun Mehta",
+      "email": "arjun.mehta@example.in",
+      "phone": "+91 91234 56780",
+      "address": "A-702, Sea View Apartments, Bandra West, Mumbai, Maharashtra 400050",
+      "account_status": "active",
+      "is_active": true,
+      "customer_segment": "standard",
+      "gstin": null
+    },
+    {
+      "id": 3,
+      "customer_number": "CUST-IN-1003",
+      "full_name": "Kavya Iyer",
+      "email": "kavya.iyer@northstartech.in",
+      "phone": "+91 98401 22345",
+      "address": "Northstar Technology, 44 Mount Road, Chennai, Tamil Nadu 600002",
+      "account_status": "active",
+      "is_active": true,
+      "customer_segment": "business",
+      "gstin": "33AAFCN4589R1Z7"
+    },
+    {
+      "id": 4,
+      "customer_number": "CUST-IN-1004",
+      "full_name": "Rahul Verma",
+      "email": "rahul.verma@example.in",
+      "phone": "+91 99871 66543",
+      "address": "C-18, Sector 62, Noida, Uttar Pradesh 201309",
+      "account_status": "active",
+      "is_active": true,
+      "customer_segment": "standard",
+      "gstin": null
+    },
+    {
+      "id": 5,
+      "customer_number": "CUST-IN-1005",
+      "full_name": "Neha Kulkarni",
+      "email": "neha.kulkarni@example.in",
+      "phone": "+91 98220 44321",
+      "address": "Bungalow 7, Koregaon Park, Pune, Maharashtra 411001",
+      "account_status": "suspended",
+      "is_active": false,
+      "customer_segment": "standard",
+      "gstin": null
+    },
+    {
+      "id": 6,
+      "customer_number": "CUST-IN-1006",
+      "full_name": "Vikram Singh",
+      "email": "vikram.singh@agrotechworks.in",
+      "phone": "+91 98718 80991",
+      "address": "Plot 31, Udyog Vihar, Gurugram, Haryana 122016",
+      "account_status": "active",
+      "is_active": true,
+      "customer_segment": "business",
+      "gstin": "06AAACA9231D1ZP"
+    }
+  ],
+  "inventory": [
+    {
+      "id": 101,
+      "sku": "LAP-DELL-XPS14",
+      "name": "Dell XPS 14 2026 Laptop",
+      "description": "14-inch OLED laptop, Intel Core Ultra 7, 32 GB RAM, 1 TB SSD",
+      "category": "computers",
+      "quantity": 12,
+      "reorder_level": 3,
+      "unit_price": "89999.00",
+      "is_available": true,
+      "supplier": "Dell India Enterprise"
+    },
+    {
+      "id": 102,
+      "sku": "ACC-LOGI-MX3S",
+      "name": "Logitech MX Master 3S Mouse",
+      "description": "Ergonomic wireless mouse with 8000 DPI sensor",
+      "category": "accessories",
+      "quantity": 40,
+      "reorder_level": 10,
+      "unit_price": "8499.00",
+      "is_available": true,
+      "supplier": "Logitech India"
+    },
+    {
+      "id": 103,
+      "sku": "MON-DELL-U2725",
+      "name": "Dell UltraSharp 27-inch Monitor",
+      "description": "27-inch QHD IPS display with USB-C and 90 W power delivery",
+      "category": "displays",
+      "quantity": 18,
+      "reorder_level": 4,
+      "unit_price": "23999.00",
+      "is_available": true,
+      "supplier": "Dell India Enterprise"
+    },
+    {
+      "id": 104,
+      "sku": "NET-CISCO-RV34",
+      "name": "Cisco RV340 Small Office Router",
+      "description": "Dual WAN gigabit VPN router for small offices",
+      "category": "networking",
+      "quantity": 8,
+      "reorder_level": 2,
+      "unit_price": "32999.00",
+      "is_available": true,
+      "supplier": "Cisco Systems India"
+    },
+    {
+      "id": 105,
+      "sku": "STO-SAM-990PRO",
+      "name": "Samsung 990 PRO 2 TB NVMe SSD",
+      "description": "PCIe 4.0 internal solid-state drive",
+      "category": "storage",
+      "quantity": 25,
+      "reorder_level": 5,
+      "unit_price": "7299.00",
+      "is_available": true,
+      "supplier": "Samsung India"
+    },
+    {
+      "id": 106,
+      "sku": "PHN-SAM-S24",
+      "name": "Samsung Galaxy S24 256 GB",
+      "description": "Unlocked Android smartphone with 50 MP camera",
+      "category": "mobile",
+      "quantity": 15,
+      "reorder_level": 4,
+      "unit_price": "29999.00",
+      "is_available": true,
+      "supplier": "Samsung India"
+    },
+    {
+      "id": 107,
+      "sku": "CHR-HP-X2",
+      "name": "HP Essential Ergonomic Chair",
+      "description": "Adjustable lumbar office chair with mesh back",
+      "category": "office-furniture",
+      "quantity": 6,
+      "reorder_level": 2,
+      "unit_price": "18499.00",
+      "is_available": true,
+      "supplier": "HP India Commercial"
+    },
+    {
+      "id": 108,
+      "sku": "PWR-APC-1500",
+      "name": "APC 1500 VA Line Interactive UPS",
+      "description": "UPS with AVR and battery backup for workstations",
+      "category": "power",
+      "quantity": 9,
+      "reorder_level": 3,
+      "unit_price": "6499.00",
+      "is_available": true,
+      "supplier": "Schneider Electric India"
+    },
+    {
+      "id": 109,
+      "sku": "AUD-SONY-XM5",
+      "name": "Sony WH-1000XM5 Headphones",
+      "description": "Over-ear active noise-cancelling wireless headphones",
+      "category": "audio",
+      "quantity": 2,
+      "reorder_level": 3,
+      "unit_price": "5999.00",
+      "is_available": true,
+      "supplier": "Sony India"
+    },
+    {
+      "id": 110,
+      "sku": "PRN-BRO-HL",
+      "name": "Brother HL-L2460DW Printer",
+      "description": "Monochrome duplex laser printer with Wi-Fi",
+      "category": "printing",
+      "quantity": 7,
+      "reorder_level": 2,
+      "unit_price": "14999.00",
+      "is_available": true,
+      "supplier": "Brother India"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1001,
+      "order_number": "ORD-2026-1001",
+      "customer_id": 1,
+      "status": "confirmed",
+      "total_amount": "98498.00",
+      "notes": "Priority delivery requested to Indiranagar after 4 PM."
+    },
+    {
+      "id": 1002,
+      "order_number": "ORD-2026-1002",
+      "customer_id": 2,
+      "status": "delivered",
+      "total_amount": "35998.00",
+      "notes": "Customer accepted replacement handset and updated earbuds."
+    },
+    {
+      "id": 1003,
+      "order_number": "ORD-2026-1003",
+      "customer_id": 3,
+      "status": "processing",
+      "total_amount": "32498.00",
+      "notes": "Business customer payment made in two milestones."
+    },
+    {
+      "id": 1004,
+      "order_number": "ORD-2026-1004",
+      "customer_id": 4,
+      "status": "shipped",
+      "total_amount": "14999.00",
+      "notes": "Laser printer dispatched with a proof-of-purchase label."
+    },
+    {
+      "id": 1005,
+      "order_number": "ORD-2026-1005",
+      "customer_id": 6,
+      "status": "pending",
+      "total_amount": "32999.00",
+      "notes": "Router shipment pending GST invoice validation."
+    },
+    {
+      "id": 1006,
+      "order_number": "ORD-2026-1006",
+      "customer_id": 5,
+      "status": "cancelled",
+      "total_amount": "18499.00",
+      "notes": "Cancelled because the suspended customer account failed billing verification."
+    }
+  ],
+  "order_items": [
+    {"order_id": 1001, "product_id": 101, "quantity": 1, "unit_price": "89999.00"},
+    {"order_id": 1001, "product_id": 102, "quantity": 1, "unit_price": "8499.00"},
+    {"order_id": 1002, "product_id": 106, "quantity": 1, "unit_price": "29999.00"},
+    {"order_id": 1002, "product_id": 109, "quantity": 1, "unit_price": "5999.00"},
+    {"order_id": 1003, "product_id": 103, "quantity": 1, "unit_price": "23999.00"},
+    {"order_id": 1003, "product_id": 102, "quantity": 1, "unit_price": "8499.00"},
+    {"order_id": 1004, "product_id": 110, "quantity": 1, "unit_price": "14999.00"},
+    {"order_id": 1005, "product_id": 104, "quantity": 1, "unit_price": "32999.00"},
+    {"order_id": 1006, "product_id": 107, "quantity": 1, "unit_price": "18499.00"}
+  ],
+  "invoices": [
+    {"id": 2001, "invoice_number": "INV-2026-2001", "order_id": 1001, "status": "unpaid", "total_amount": "98498.00", "amount_paid": "0.00", "due_date": "2026-12-12T23:59:59+05:30"},
+    {"id": 2002, "invoice_number": "INV-2026-2002", "order_id": 1002, "status": "paid", "total_amount": "35998.00", "amount_paid": "35998.00", "due_date": "2026-11-20T23:59:59+05:30"},
+    {"id": 2003, "invoice_number": "INV-2026-2003", "order_id": 1003, "status": "partially_paid", "total_amount": "32498.00", "amount_paid": "10000.00", "due_date": "2026-11-10T23:59:59+05:30"},
+    {"id": 2004, "invoice_number": "INV-2026-2004", "order_id": 1004, "status": "paid", "total_amount": "14999.00", "amount_paid": "14999.00", "due_date": "2026-11-27T23:59:59+05:30"},
+    {"id": 2005, "invoice_number": "INV-2026-2005", "order_id": 1005, "status": "draft", "total_amount": "32999.00", "amount_paid": "0.00", "due_date": null}
+  ],
+  "payments": [
+    {"id": 3001, "transaction_id": "TXN-UPI-20261115-00419", "order_id": 1002, "amount": "35998.00", "status": "completed", "payment_method": "UPI"},
+    {"id": 3002, "transaction_id": "TXN-NEFT-20261122-00173", "order_id": 1003, "amount": "10000.00", "status": "completed", "payment_method": "NEFT"},
+    {"id": 3003, "transaction_id": "TXN-CARD-20261124-00812", "order_id": 1004, "amount": "14999.00", "status": "completed", "payment_method": "Corporate card"}
+  ],
+  "deliveries": [
+    {"id": 501, "tracking_number": "BD-2026-1001-IN", "order_id": 1001, "status": "pending", "carrier": "Blue Dart", "estimated_delivery": "2026-11-29T18:00:00+05:30", "actual_delivery": null},
+    {"id": 502, "tracking_number": "DTDC-2026-1002-IN", "order_id": 1002, "status": "delivered", "carrier": "DTDC Express", "estimated_delivery": "2026-11-21T18:00:00+05:30", "actual_delivery": "2026-11-20T16:42:00+05:30"},
+    {"id": 503, "tracking_number": "DELHIVERY-2026-1003-IN", "order_id": 1003, "status": "dispatched", "carrier": "Delhivery", "estimated_delivery": "2026-11-28T18:00:00+05:30", "actual_delivery": null},
+    {"id": 504, "tracking_number": "ECOM-2026-1004-IN", "order_id": 1004, "status": "in_transit", "carrier": "Ecom Express", "estimated_delivery": "2026-11-28T18:00:00+05:30", "actual_delivery": null}
+  ]
+}

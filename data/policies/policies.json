@@ -1,0 +1,46 @@
+{
+  "policy_set": "Enterprise AgentBench India Operations",
+  "version": "2026.11",
+  "effective_date": "2026-11-27",
+  "currency": "INR",
+  "order_cancellation": {
+    "policy_name": "order_cancellation",
+    "allowed_order_statuses": ["pending", "confirmed", "processing"],
+    "blocked_delivery_statuses": ["dispatched", "in_transit", "out_for_delivery", "delivered"],
+    "requires_pre_dispatch_verification": true,
+    "restock_cancelled_items": true,
+    "requires_written_reason": true,
+    "rule": "Cancellation is allowed only before a shipment enters dispatch or later delivery stages. All cancelled line items must be restored to available inventory."
+  },
+  "refund_eligibility": {
+    "policy_name": "refund_eligibility",
+    "refund_window_days": 30,
+    "required_order_status": "delivered",
+    "required_delivery_status": "delivered",
+    "requires_verified_payment": true,
+    "requires_actual_delivery_timestamp": true,
+    "maximum_refund": "remaining_refundable_payment_balance",
+    "prohibited_refunds": ["partial_payment_overpayment", "duplicate_refund", "refund_after_window"],
+    "rule": "A refund is allowed only for a successfully delivered order within 30 days, with a verified completed payment and an amount no greater than the remaining refundable balance."
+  },
+  "payment_recording": {
+    "policy_name": "payment_recording",
+    "allowed_invoice_statuses": ["unpaid", "partially_paid"],
+    "blocked_invoice_statuses": ["cancelled", "paid", "overdue"],
+    "maximum_per_record": "outstanding_invoice_balance",
+    "minimum_amount": "0.01",
+    "requires_unique_transaction_id": true,
+    "rule": "Payments must be positive, use an exact Decimal amount, reference a valid invoice, and never exceed the outstanding invoice balance."
+  },
+  "customer_account": {
+    "policy_name": "customer_account_controls",
+    "blocked_account_statuses": ["suspended", "closed", "fraud_review"],
+    "rule": "Agents must verify the customer account is active before creating an order or changing account-controlled records."
+  },
+  "inventory": {
+    "policy_name": "inventory_controls",
+    "reject_negative_stock": true,
+    "low_stock_threshold_field": "reorder_level",
+    "rule": "Stock adjustments must never produce negative inventory, and low-stock quantities must be reported without silently replenishing or reserving stock."
+  }
+}
