@@ -56,7 +56,7 @@ Example benchmark request:
       "task_id": "task-001",
       "instruction": "Look up customer CUST-001 and summarize their active status.",
       "category": "customer-service",
-      "difficulty": "easy"
+      "difficulty": "Hard"
     }
   ]
 }

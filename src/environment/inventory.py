@@ -1,6 +1,6 @@
 
 import logging
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
 from sqlalchemy import or_, select
 from sqlalchemy.exc import SQLAlchemyError
