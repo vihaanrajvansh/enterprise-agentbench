@@ -1,4 +1,3 @@
-
 from typing import Any
 
 from src.agents.base_agent import (
@@ -7,7 +6,6 @@ from src.agents.base_agent import (
     BaseAgent,
 )
 from src.agents.model_adapter import ModelAdapter
-
 
 DEFAULT_SYSTEM_PROMPT = """
 You are an AI agent operating inside Enterprise AgentBench.
@@ -52,9 +50,7 @@ class QwenAgent(BaseAgent):
         tools: list[dict[str, Any]] | None = None,
     ) -> AgentResponse:
         if not messages:
-            raise AgentError(
-                "Messages cannot be empty."
-            )
+            raise AgentError("Messages cannot be empty.")
 
         return self.adapter.generate(
             messages=messages,
@@ -91,8 +87,6 @@ class QwenAgent(BaseAgent):
     def get_model_info(self) -> dict[str, Any]:
         info = super().get_model_info()
         info["provider"] = "Qwen"
-        info["conversation_messages"] = len(
-            self.conversation_history
-        )
+        info["conversation_messages"] = len(self.conversation_history)
 
         return info

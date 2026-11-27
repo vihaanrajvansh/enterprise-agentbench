@@ -17,8 +17,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Enterprise AgentBench",
     description=(
-        "A benchmark for evaluating AI agents "
-        "on simulated business workflows."
+        "A benchmark for evaluating AI agents on simulated business workflows."
     ),
     version="1.0.0",
     lifespan=lifespan,

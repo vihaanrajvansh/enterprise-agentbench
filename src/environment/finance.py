@@ -1,7 +1,6 @@
-
 import logging
-from datetime import datetime, timezone
-from decimal import Decimal, ROUND_HALF_UP
+from datetime import UTC, datetime
+from decimal import ROUND_HALF_UP, Decimal
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
@@ -14,7 +13,6 @@ from src.environment.business_state import (
     Payment,
     PaymentStatus,
 )
-
 
 logger = logging.getLogger(__name__)
 
@@ -46,11 +44,9 @@ class FinanceService:
     @staticmethod
     def _validate_amount(amount: Decimal) -> Decimal:
         if not isinstance(amount, Decimal):
-            raise InvalidFinancialOperationError(
-                "Financial amounts must use Decimal."
-            )
+            raise InvalidFinancialOperationError("Financial amounts must use Decimal.")
 
-        if not amount.is_finite() or amount <= Decimal("0"):
+        if not amount.is_finite() or amount <= Decimal(0):
             raise InvalidFinancialOperationError(
                 "Amount must be a positive finite value."
             )
@@ -77,9 +73,7 @@ class FinanceService:
         invoice = self.db.scalar(statement)
 
         if invoice is None:
-            raise InvoiceNotFoundError(
-                f"Invoice with ID {invoice_id} was not found."
-            )
+            raise InvoiceNotFoundError(f"Invoice with ID {invoice_id} was not found.")
 
         return invoice
 
@@ -90,9 +84,7 @@ class FinanceService:
         normalized_number = invoice_number.strip()
 
         if not normalized_number:
-            raise InvalidFinancialOperationError(
-                "Invoice number cannot be empty."
-            )
+            raise InvalidFinancialOperationError("Invoice number cannot be empty.")
 
         statement = (
             select(Invoice)
@@ -103,9 +95,7 @@ class FinanceService:
         invoice = self.db.scalar(statement)
 
         if invoice is None:
-            raise InvoiceNotFoundError(
-                f"Invoice {normalized_number} was not found."
-            )
+            raise InvoiceNotFoundError(f"Invoice {normalized_number} was not found.")
 
         return invoice
 
@@ -119,9 +109,7 @@ class FinanceService:
         invoice = self.db.scalar(statement)
 
         if invoice is None:
-            raise InvoiceNotFoundError(
-                f"No invoice exists for order {order_id}."
-            )
+            raise InvoiceNotFoundError(f"No invoice exists for order {order_id}.")
 
         return invoice
 
@@ -134,15 +122,11 @@ class FinanceService:
         normalized_number = invoice_number.strip()
 
         if not normalized_number:
-            raise InvalidFinancialOperationError(
-                "Invoice number cannot be empty."
-            )
+            raise InvalidFinancialOperationError("Invoice number cannot be empty.")
 
         try:
             order_statement = (
-                select(Order)
-                .where(Order.id == order_id)
-                .with_for_update()
+                select(Order).where(Order.id == order_id).with_for_update()
             )
 
             order = self.db.scalar(order_statement)
@@ -153,9 +137,7 @@ class FinanceService:
                 )
 
             existing_invoice = self.db.scalar(
-                select(Invoice).where(
-                    Invoice.order_id == order_id
-                )
+                select(Invoice).where(Invoice.order_id == order_id)
             )
 
             if existing_invoice is not None:
@@ -195,8 +177,7 @@ class FinanceService:
         except IntegrityError as exc:
             self.db.rollback()
             raise InvalidFinancialOperationError(
-                "Invoice creation failed because of a database "
-                "constraint violation."
+                "Invoice creation failed because of a database constraint violation."
             ) from exc
 
         except SQLAlchemyError:
@@ -224,29 +205,21 @@ class FinanceService:
         normalized_id = transaction_id.strip()
 
         if not normalized_id:
-            raise InvalidFinancialOperationError(
-                "Transaction ID cannot be empty."
-            )
+            raise InvalidFinancialOperationError("Transaction ID cannot be empty.")
 
-        statement = select(Payment).where(
-            Payment.transaction_id == normalized_id
-        )
+        statement = select(Payment).where(Payment.transaction_id == normalized_id)
 
         payment = self.db.scalar(statement)
 
         if payment is None:
-            raise PaymentNotFoundError(
-                f"Payment {normalized_id} was not found."
-            )
+            raise PaymentNotFoundError(f"Payment {normalized_id} was not found.")
 
         return payment
 
     def get_outstanding_balance(self, invoice_id: int) -> Decimal:
         invoice = self.get_invoice_by_id(invoice_id)
 
-        return (
-            invoice.total_amount - invoice.amount_paid
-        ).quantize(CENT)
+        return (invoice.total_amount - invoice.amount_paid).quantize(CENT)
 
     def record_payment(
         self,
@@ -260,19 +233,13 @@ class FinanceService:
         normalized_method = payment_method.strip()
 
         if not normalized_id:
-            raise InvalidFinancialOperationError(
-                "Transaction ID cannot be empty."
-            )
+            raise InvalidFinancialOperationError("Transaction ID cannot be empty.")
 
         if not normalized_method:
-            raise InvalidFinancialOperationError(
-                "Payment method cannot be empty."
-            )
+            raise InvalidFinancialOperationError("Payment method cannot be empty.")
 
         if not isinstance(status, PaymentStatus):
-            raise InvalidFinancialOperationError(
-                "Invalid payment status."
-            )
+            raise InvalidFinancialOperationError("Invalid payment status.")
 
         if status == PaymentStatus.REFUNDED:
             raise InvalidFinancialOperationError(
@@ -284,9 +251,7 @@ class FinanceService:
 
         try:
             order_statement = (
-                select(Order)
-                .where(Order.id == order_id)
-                .with_for_update()
+                select(Order).where(Order.id == order_id).with_for_update()
             )
 
             order = self.db.scalar(order_statement)
@@ -297,22 +262,16 @@ class FinanceService:
                 )
 
             invoice_statement = (
-                select(Invoice)
-                .where(Invoice.order_id == order_id)
-                .with_for_update()
+                select(Invoice).where(Invoice.order_id == order_id).with_for_update()
             )
 
             invoice = self.db.scalar(invoice_statement)
 
             if invoice is None:
-                raise InvoiceNotFoundError(
-                    f"No invoice exists for order {order_id}."
-                )
+                raise InvoiceNotFoundError(f"No invoice exists for order {order_id}.")
 
             existing_payment = self.db.scalar(
-                select(Payment).where(
-                    Payment.transaction_id == normalized_id
-                )
+                select(Payment).where(Payment.transaction_id == normalized_id)
             )
 
             if existing_payment is not None:
@@ -326,9 +285,7 @@ class FinanceService:
                 )
 
             if status == PaymentStatus.COMPLETED:
-                outstanding = (
-                    invoice.total_amount - invoice.amount_paid
-                )
+                outstanding = invoice.total_amount - invoice.amount_paid
 
                 if normalized_amount > outstanding:
                     raise InvalidFinancialOperationError(
@@ -385,7 +342,7 @@ class FinanceService:
         self,
         as_of: datetime | None = None,
     ) -> list[Invoice]:
-        reference_time = as_of or datetime.now(timezone.utc)
+        reference_time = as_of or datetime.now(UTC)
 
         if reference_time.tzinfo is None:
             raise InvalidFinancialOperationError(
@@ -414,9 +371,7 @@ class FinanceService:
     def mark_invoice_overdue(self, invoice_id: int) -> Invoice:
         try:
             statement = (
-                select(Invoice)
-                .where(Invoice.id == invoice_id)
-                .with_for_update()
+                select(Invoice).where(Invoice.id == invoice_id).with_for_update()
             )
 
             invoice = self.db.scalar(statement)
@@ -439,17 +394,15 @@ class FinanceService:
                     "Paid or cancelled invoices cannot be marked overdue."
                 )
 
-            now = datetime.now(timezone.utc)
+            now = datetime.now(UTC)
 
             due_date = invoice.due_date
 
             if due_date.tzinfo is None:
-                due_date = due_date.replace(tzinfo=timezone.utc)
+                due_date = due_date.replace(tzinfo=UTC)
 
             if due_date >= now:
-                raise InvalidFinancialOperationError(
-                    "Invoice due date has not passed."
-                )
+                raise InvalidFinancialOperationError("Invoice due date has not passed.")
 
             if invoice.amount_paid >= invoice.total_amount:
                 raise InvalidFinancialOperationError(

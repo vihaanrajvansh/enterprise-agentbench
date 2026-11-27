@@ -1,4 +1,3 @@
-
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -29,19 +28,13 @@ class TaskEvaluator:
             raise TaskEvaluationError("Task ID cannot be empty.")
 
         if not isinstance(expected_state, dict):
-            raise TaskEvaluationError(
-                "Expected state must be a dictionary."
-            )
+            raise TaskEvaluationError("Expected state must be a dictionary.")
 
         if not isinstance(actual_state, dict):
-            raise TaskEvaluationError(
-                "Actual state must be a dictionary."
-            )
+            raise TaskEvaluationError("Actual state must be a dictionary.")
 
         if not expected_state:
-            raise TaskEvaluationError(
-                "Expected state cannot be empty."
-            )
+            raise TaskEvaluationError("Expected state cannot be empty.")
 
         checks = {}
         failures = []

@@ -1,4 +1,3 @@
-
 import logging
 from decimal import Decimal
 
@@ -7,7 +6,6 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from src.environment.business_state import InventoryItem
-
 
 logger = logging.getLogger(__name__)
 
@@ -39,9 +37,7 @@ class InventoryService:
         product = self.db.get(InventoryItem, product_id)
 
         if product is None:
-            raise ProductNotFoundError(
-                f"Product with ID {product_id} was not found."
-            )
+            raise ProductNotFoundError(f"Product with ID {product_id} was not found.")
 
         return product
 
@@ -49,13 +45,9 @@ class InventoryService:
         normalized_sku = sku.strip()
 
         if not normalized_sku:
-            raise InvalidInventoryOperationError(
-                "SKU cannot be empty."
-            )
+            raise InvalidInventoryOperationError("SKU cannot be empty.")
 
-        statement = select(InventoryItem).where(
-            InventoryItem.sku == normalized_sku
-        )
+        statement = select(InventoryItem).where(InventoryItem.sku == normalized_sku)
 
         product = self.db.scalar(statement)
 
@@ -73,9 +65,7 @@ class InventoryService:
         limit: int = 50,
     ) -> list[InventoryItem]:
         if limit < 1 or limit > 100:
-            raise InvalidInventoryOperationError(
-                "Limit must be between 1 and 100."
-            )
+            raise InvalidInventoryOperationError("Limit must be between 1 and 100.")
 
         statement = select(InventoryItem)
 
@@ -95,9 +85,7 @@ class InventoryService:
                 InventoryItem.quantity <= InventoryItem.reorder_level
             )
 
-        statement = statement.order_by(
-            InventoryItem.name.asc()
-        ).limit(limit)
+        statement = statement.order_by(InventoryItem.name.asc()).limit(limit)
 
         return list(self.db.scalars(statement).all())
 
@@ -247,9 +235,7 @@ class InventoryService:
     def get_low_stock_products(self) -> list[InventoryItem]:
         statement = (
             select(InventoryItem)
-            .where(
-                InventoryItem.quantity <= InventoryItem.reorder_level
-            )
+            .where(InventoryItem.quantity <= InventoryItem.reorder_level)
             .order_by(InventoryItem.quantity.asc())
         )
 

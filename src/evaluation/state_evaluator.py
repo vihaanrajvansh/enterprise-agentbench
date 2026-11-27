@@ -23,31 +23,27 @@ class StateEvaluator:
         actual_state: dict[str, Any],
     ) -> StateEvaluationResult:
         if not isinstance(expected_state, dict):
-            raise StateEvaluationError(
-                "Expected state must be a dictionary."
-            )
+            raise StateEvaluationError("Expected state must be a dictionary.")
 
         if not isinstance(actual_state, dict):
-            raise StateEvaluationError(
-                "Actual state must be a dictionary."
-            )
+            raise StateEvaluationError("Actual state must be a dictionary.")
 
         if not expected_state:
-            raise StateEvaluationError(
-                "Expected state cannot be empty."
-            )
+            raise StateEvaluationError("Expected state cannot be empty.")
 
         mismatches = []
         successful_checks = 0
 
         for field_name, expected_value in expected_state.items():
             if field_name not in actual_state:
-                mismatches.append({
-                    "field": field_name,
-                    "expected": expected_value,
-                    "actual": None,
-                    "reason": "Field missing from actual state.",
-                })
+                mismatches.append(
+                    {
+                        "field": field_name,
+                        "expected": expected_value,
+                        "actual": None,
+                        "reason": "Field missing from actual state.",
+                    }
+                )
                 continue
 
             actual_value = actual_state[field_name]
@@ -55,12 +51,14 @@ class StateEvaluator:
             if actual_value == expected_value:
                 successful_checks += 1
             else:
-                mismatches.append({
-                    "field": field_name,
-                    "expected": expected_value,
-                    "actual": actual_value,
-                    "reason": "Values do not match.",
-                })
+                mismatches.append(
+                    {
+                        "field": field_name,
+                        "expected": expected_value,
+                        "actual": actual_value,
+                        "reason": "Values do not match.",
+                    }
+                )
 
         total_checks = len(expected_state)
 

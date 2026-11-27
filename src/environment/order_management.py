@@ -52,9 +52,7 @@ class OrderManagementService:
         order = self.db.scalar(statement)
 
         if order is None:
-            raise OrderNotFoundError(
-                f"Order with ID {order_id} was not found."
-            )
+            raise OrderNotFoundError(f"Order with ID {order_id} was not found.")
 
         return order
 
@@ -62,9 +60,7 @@ class OrderManagementService:
         normalized_number = order_number.strip()
 
         if not normalized_number:
-            raise InvalidOrderOperationError(
-                "Order number cannot be empty."
-            )
+            raise InvalidOrderOperationError("Order number cannot be empty.")
 
         statement = (
             select(Order)
@@ -78,9 +74,7 @@ class OrderManagementService:
         order = self.db.scalar(statement)
 
         if order is None:
-            raise OrderNotFoundError(
-                f"Order {normalized_number} was not found."
-            )
+            raise OrderNotFoundError(f"Order {normalized_number} was not found.")
 
         return order
 
@@ -90,14 +84,10 @@ class OrderManagementService:
         limit: int = 50,
     ) -> list[Order]:
         if type(customer_id) is not int or customer_id <= 0:
-            raise InvalidOrderOperationError(
-                "Customer ID must be a positive integer."
-            )
+            raise InvalidOrderOperationError("Customer ID must be a positive integer.")
 
         if type(limit) is not int or not 1 <= limit <= 200:
-            raise InvalidOrderOperationError(
-                "Limit must be between 1 and 200."
-            )
+            raise InvalidOrderOperationError("Limit must be between 1 and 200.")
 
         customer = self.db.get(Customer, customer_id)
 
@@ -123,29 +113,21 @@ class OrderManagementService:
         items: Sequence[Mapping[str, int]],
     ) -> Order:
         if type(customer_id) is not int or customer_id <= 0:
-            raise InvalidOrderOperationError(
-                "Customer ID must be a positive integer."
-            )
+            raise InvalidOrderOperationError("Customer ID must be a positive integer.")
 
         normalized_number = order_number.strip()
 
         if not normalized_number:
-            raise InvalidOrderOperationError(
-                "Order number cannot be empty."
-            )
+            raise InvalidOrderOperationError("Order number cannot be empty.")
 
         if not items:
-            raise InvalidOrderOperationError(
-                "An order must contain at least one item."
-            )
+            raise InvalidOrderOperationError("An order must contain at least one item.")
 
         quantities: dict[int, int] = defaultdict(int)
 
         for item in items:
             if not isinstance(item, Mapping):
-                raise InvalidOrderOperationError(
-                    "Each order item must be an object."
-                )
+                raise InvalidOrderOperationError("Each order item must be an object.")
 
             product_id = item.get("product_id")
             quantity = item.get("quantity")
@@ -176,9 +158,7 @@ class OrderManagementService:
                 )
 
             existing_order = self.db.scalar(
-                select(Order.id).where(
-                    Order.order_number == normalized_number
-                )
+                select(Order.id).where(Order.order_number == normalized_number)
             )
 
             if existing_order is not None:
@@ -195,19 +175,14 @@ class OrderManagementService:
                 .with_for_update()
             )
 
-            inventory_items = list(
-                self.db.scalars(inventory_statement).all()
-            )
+            inventory_items = list(self.db.scalars(inventory_statement).all())
 
             inventory_by_id = {
-                inventory_item.id: inventory_item
-                for inventory_item in inventory_items
+                inventory_item.id: inventory_item for inventory_item in inventory_items
             }
 
             if len(inventory_by_id) != len(product_ids):
-                missing_ids = sorted(
-                    set(product_ids) - set(inventory_by_id)
-                )
+                missing_ids = sorted(set(product_ids) - set(inventory_by_id))
                 raise InvalidOrderOperationError(
                     f"Inventory items not found: {missing_ids}."
                 )
@@ -220,8 +195,7 @@ class OrderManagementService:
 
                 if inventory_item.quantity < requested_quantity:
                     raise InsufficientInventoryError(
-                        "Insufficient stock for inventory item "
-                        f"{product_id}."
+                        f"Insufficient stock for inventory item {product_id}."
                     )
 
                 unit_price = Decimal(str(inventory_item.unit_price))
@@ -297,23 +271,15 @@ class OrderManagementService:
         }
 
         if not isinstance(new_status, OrderStatus):
-            raise InvalidOrderOperationError(
-                "The supplied order status is invalid."
-            )
+            raise InvalidOrderOperationError("The supplied order status is invalid.")
 
         try:
-            statement = (
-                select(Order)
-                .where(Order.id == order_id)
-                .with_for_update()
-            )
+            statement = select(Order).where(Order.id == order_id).with_for_update()
 
             order = self.db.scalar(statement)
 
             if order is None:
-                raise OrderNotFoundError(
-                    f"Order with ID {order_id} was not found."
-                )
+                raise OrderNotFoundError(f"Order with ID {order_id} was not found.")
 
             permitted_statuses = allowed_transitions.get(
                 order.status,
@@ -353,9 +319,7 @@ class OrderManagementService:
             order = self.db.scalar(statement)
 
             if order is None:
-                raise OrderNotFoundError(
-                    f"Order with ID {order_id} was not found."
-                )
+                raise OrderNotFoundError(f"Order with ID {order_id} was not found.")
 
             cancellable_statuses = {
                 OrderStatus.PENDING,
@@ -365,13 +329,10 @@ class OrderManagementService:
 
             if order.status not in cancellable_statuses:
                 raise InvalidOrderOperationError(
-                    f"An order with status {order.status.value} "
-                    "cannot be cancelled."
+                    f"An order with status {order.status.value} cannot be cancelled."
                 )
 
-            product_ids = sorted(
-                {item.product_id for item in order.items}
-            )
+            product_ids = sorted({item.product_id for item in order.items})
 
             inventory_statement = (
                 select(InventoryItem)
@@ -380,18 +341,12 @@ class OrderManagementService:
                 .with_for_update()
             )
 
-            inventory_items = list(
-                self.db.scalars(inventory_statement).all()
-            )
+            inventory_items = list(self.db.scalars(inventory_statement).all())
 
-            inventory_by_id = {
-                item.id: item for item in inventory_items
-            }
+            inventory_by_id = {item.id: item for item in inventory_items}
 
             for order_item in order.items:
-                inventory_item = inventory_by_id.get(
-                    order_item.product_id
-                )
+                inventory_item = inventory_by_id.get(order_item.product_id)
 
                 if inventory_item is None:
                     raise InvalidOrderOperationError(

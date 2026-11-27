@@ -1,6 +1,5 @@
-
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 from sqlalchemy import select
@@ -34,9 +33,7 @@ class PolicyEngine:
         refund_window_days: int = 30,
     ) -> None:
         if refund_window_days < 1:
-            raise ValueError(
-                "Refund window must be at least one day."
-            )
+            raise ValueError("Refund window must be at least one day.")
 
         self.db = db
         self.refund_window_days = refund_window_days
@@ -83,11 +80,7 @@ class PolicyEngine:
                 policy_name,
             )
 
-        delivery = self.db.scalar(
-            select(Delivery).where(
-                Delivery.order_id == order_id
-            )
-        )
+        delivery = self.db.scalar(select(Delivery).where(Delivery.order_id == order_id))
 
         if delivery is not None and delivery.status in {
             DeliveryStatus.DISPATCHED,
@@ -139,11 +132,7 @@ class PolicyEngine:
                 policy_name,
             )
 
-        delivery = self.db.scalar(
-            select(Delivery).where(
-                Delivery.order_id == order_id
-            )
-        )
+        delivery = self.db.scalar(select(Delivery).where(Delivery.order_id == order_id))
 
         if (
             delivery is None
@@ -151,12 +140,11 @@ class PolicyEngine:
             or delivery.actual_delivery is None
         ):
             return self._deny(
-                "Verified delivery information is required "
-                "before evaluating a refund.",
+                "Verified delivery information is required before evaluating a refund.",
                 policy_name,
             )
 
-        current_time = as_of or datetime.now(timezone.utc)
+        current_time = as_of or datetime.now(UTC)
 
         if current_time.tzinfo is None:
             return self._deny(
@@ -167,9 +155,7 @@ class PolicyEngine:
         delivery_time = delivery.actual_delivery
 
         if delivery_time.tzinfo is None:
-            delivery_time = delivery_time.replace(
-                tzinfo=timezone.utc
-            )
+            delivery_time = delivery_time.replace(tzinfo=UTC)
 
         if delivery_time > current_time:
             return self._deny(
@@ -177,9 +163,7 @@ class PolicyEngine:
                 policy_name,
             )
 
-        deadline = delivery_time + timedelta(
-            days=self.refund_window_days
-        )
+        deadline = delivery_time + timedelta(days=self.refund_window_days)
 
         if current_time > deadline:
             return self._deny(
@@ -222,8 +206,7 @@ class PolicyEngine:
 
         if refund_amount > refundable_balance:
             return self._deny(
-                "Requested refund exceeds the remaining refundable "
-                "payment balance.",
+                "Requested refund exceeds the remaining refundable payment balance.",
                 policy_name,
             )
 
@@ -257,11 +240,7 @@ class PolicyEngine:
                 policy_name,
             )
 
-        invoice = self.db.scalar(
-            select(Invoice).where(
-                Invoice.order_id == order_id
-            )
-        )
+        invoice = self.db.scalar(select(Invoice).where(Invoice.order_id == order_id))
 
         if invoice is None:
             return self._deny(

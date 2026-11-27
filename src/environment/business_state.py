@@ -1,4 +1,3 @@
-
 from datetime import datetime
 from decimal import Decimal
 from enum import Enum
@@ -6,7 +5,6 @@ from enum import Enum
 from sqlalchemy import (
     CheckConstraint,
     DateTime,
-    Enum as SAEnum,
     ForeignKey,
     Index,
     Integer,
@@ -15,6 +13,9 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+)
+from sqlalchemy import (
+    Enum as SAEnum,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -227,9 +228,7 @@ class Order(TimestampMixin, Base):
     status: Mapped[OrderStatus] = mapped_column(
         SAEnum(
             OrderStatus,
-            values_callable=lambda enum: [
-                item.value for item in enum
-            ],
+            values_callable=lambda enum: [item.value for item in enum],
             native_enum=False,
         ),
         default=OrderStatus.PENDING,
@@ -364,9 +363,7 @@ class Invoice(TimestampMixin, Base):
     status: Mapped[InvoiceStatus] = mapped_column(
         SAEnum(
             InvoiceStatus,
-            values_callable=lambda enum: [
-                item.value for item in enum
-            ],
+            values_callable=lambda enum: [item.value for item in enum],
             native_enum=False,
         ),
         default=InvoiceStatus.UNPAID,
@@ -430,9 +427,7 @@ class Payment(TimestampMixin, Base):
     status: Mapped[PaymentStatus] = mapped_column(
         SAEnum(
             PaymentStatus,
-            values_callable=lambda enum: [
-                item.value for item in enum
-            ],
+            values_callable=lambda enum: [item.value for item in enum],
             native_enum=False,
         ),
         default=PaymentStatus.PENDING,
@@ -473,9 +468,7 @@ class Delivery(TimestampMixin, Base):
     status: Mapped[DeliveryStatus] = mapped_column(
         SAEnum(
             DeliveryStatus,
-            values_callable=lambda enum: [
-                item.value for item in enum
-            ],
+            values_callable=lambda enum: [item.value for item in enum],
             native_enum=False,
         ),
         default=DeliveryStatus.PENDING,

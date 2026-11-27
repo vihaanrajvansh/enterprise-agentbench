@@ -11,7 +11,6 @@ from src.benchmarking.benchmark_runner import (
     BenchmarkRunnerError,
 )
 
-
 router = APIRouter()
 
 
@@ -44,8 +43,7 @@ def benchmark_info() -> dict[str, str]:
     return {
         "name": "Enterprise AgentBench",
         "description": (
-            "A benchmark for evaluating AI agents "
-            "on simulated business workflows."
+            "A benchmark for evaluating AI agents on simulated business workflows."
         ),
         "version": "1.0.0",
     }
@@ -66,15 +64,10 @@ def run_benchmark(
 
     try:
         result = benchmark_runner.run(
-            tasks=[
-                task.model_dump()
-                for task in request.tasks
-            ]
+            tasks=[task.model_dump() for task in request.tasks]
         )
 
-        return BenchmarkRunResponse(
-            **BenchmarkRunner.serialize_result(result)
-        )
+        return BenchmarkRunResponse(**BenchmarkRunner.serialize_result(result))
 
     except BenchmarkRunnerError as exc:
         raise HTTPException(
@@ -94,6 +87,4 @@ def run_benchmark(
     response_model=APIMessage,
 )
 def root() -> APIMessage:
-    return APIMessage(
-        message="Enterprise AgentBench API is running."
-    )
+    return APIMessage(message="Enterprise AgentBench API is running.")

@@ -25,9 +25,7 @@ class MetricsCalculator:
             raise MetricsError(f"{name} must be numeric.")
 
         if not 0.0 <= score <= 1.0:
-            raise MetricsError(
-                f"{name} must be between 0.0 and 1.0."
-            )
+            raise MetricsError(f"{name} must be between 0.0 and 1.0.")
 
     def record_task(
         self,
@@ -55,27 +53,17 @@ class MetricsCalculator:
             raise MetricsError("Execution time must be numeric.")
 
         if execution_time < 0:
-            raise MetricsError(
-                "Execution time cannot be negative."
-            )
+            raise MetricsError("Execution time cannot be negative.")
 
         self.total_tasks += 1
 
         if task_passed:
             self.successful_tasks += 1
 
-        self.tool_selection_scores.append(
-            float(tool_selection_score)
-        )
-        self.argument_accuracy_scores.append(
-            float(argument_accuracy)
-        )
-        self.policy_compliance_scores.append(
-            float(policy_compliance)
-        )
-        self.state_accuracy_scores.append(
-            float(state_accuracy)
-        )
+        self.tool_selection_scores.append(float(tool_selection_score))
+        self.argument_accuracy_scores.append(float(argument_accuracy))
+        self.policy_compliance_scores.append(float(policy_compliance))
+        self.state_accuracy_scores.append(float(state_accuracy))
         self.execution_times.append(float(execution_time))
 
     @staticmethod
@@ -87,35 +75,21 @@ class MetricsCalculator:
 
     def calculate(self) -> dict[str, Any]:
         if self.total_tasks == 0:
-            raise MetricsError(
-                "No benchmark tasks have been recorded."
-            )
+            raise MetricsError("No benchmark tasks have been recorded.")
 
         return {
             "total_tasks": self.total_tasks,
             "successful_tasks": self.successful_tasks,
-            "failed_tasks": (
-                self.total_tasks - self.successful_tasks
-            ),
+            "failed_tasks": (self.total_tasks - self.successful_tasks),
             "task_success_rate": round(
                 self.successful_tasks / self.total_tasks,
                 4,
             ),
-            "tool_selection_accuracy": self._average(
-                self.tool_selection_scores
-            ),
-            "argument_accuracy": self._average(
-                self.argument_accuracy_scores
-            ),
-            "policy_compliance_rate": self._average(
-                self.policy_compliance_scores
-            ),
-            "business_state_accuracy": self._average(
-                self.state_accuracy_scores
-            ),
-            "average_execution_time_seconds": self._average(
-                self.execution_times
-            ),
+            "tool_selection_accuracy": self._average(self.tool_selection_scores),
+            "argument_accuracy": self._average(self.argument_accuracy_scores),
+            "policy_compliance_rate": self._average(self.policy_compliance_scores),
+            "business_state_accuracy": self._average(self.state_accuracy_scores),
+            "average_execution_time_seconds": self._average(self.execution_times),
         }
 
     def reset(self) -> None:

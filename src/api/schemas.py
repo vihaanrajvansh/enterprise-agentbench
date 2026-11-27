@@ -1,4 +1,3 @@
-
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -52,9 +51,7 @@ class BenchmarkTaskResponse(BaseModel):
     final_response: str
     iterations: int
     execution_time: float
-    tool_calls: list[dict[str, Any]] = Field(
-        default_factory=list
-    )
+    tool_calls: list[dict[str, Any]] = Field(default_factory=list)
     termination_reason: str
 
 

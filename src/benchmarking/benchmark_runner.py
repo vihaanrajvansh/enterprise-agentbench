@@ -1,4 +1,3 @@
-
 import logging
 import time
 from dataclasses import asdict, dataclass, field
@@ -6,7 +5,6 @@ from typing import Any
 
 from src.agents.agent_runner import AgentRunner
 from src.evaluation.metrics import MetricsCalculator
-
 
 logger = logging.getLogger(__name__)
 
@@ -48,9 +46,7 @@ class BenchmarkRunner:
         tools: list[dict[str, Any]] | None = None,
     ):
         if not experiment_id or not experiment_id.strip():
-            raise BenchmarkRunnerError(
-                "Experiment ID cannot be empty."
-            )
+            raise BenchmarkRunnerError("Experiment ID cannot be empty.")
 
         self.agent_runner = agent_runner
         self.experiment_id = experiment_id
@@ -67,14 +63,10 @@ class BenchmarkRunner:
         difficulty = task.get("difficulty", "unspecified")
 
         if not task_id or not isinstance(task_id, str):
-            raise BenchmarkRunnerError(
-                "Every task must have a valid task_id."
-            )
+            raise BenchmarkRunnerError("Every task must have a valid task_id.")
 
         if not instruction or not isinstance(instruction, str):
-            raise BenchmarkRunnerError(
-                f"Task '{task_id}' has no valid instruction."
-            )
+            raise BenchmarkRunnerError(f"Task '{task_id}' has no valid instruction.")
 
         self.agent_runner.agent.reset()
 
@@ -147,9 +139,7 @@ class BenchmarkRunner:
 
         metrics = self.metrics_calculator.calculate()
 
-        successful_tasks = sum(
-            result.completed for result in task_results
-        )
+        successful_tasks = sum(result.completed for result in task_results)
 
         average_execution_time = sum(
             result.execution_time for result in task_results

@@ -7,7 +7,6 @@ from src.agents.base_agent import AgentResponse
 from src.agents.qwen_agent import QwenAgent
 from src.tools.tool_executor import ToolExecutor
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -43,10 +42,7 @@ class AgentRunner:
             return value
 
         if isinstance(value, (list, tuple)):
-            return [
-                AgentRunner._serialize_result(item)
-                for item in value
-            ]
+            return [AgentRunner._serialize_result(item) for item in value]
 
         if isinstance(value, dict):
             return {
@@ -62,9 +58,7 @@ class AgentRunner:
         tools: list[dict[str, Any]] | None = None,
     ) -> AgentRunResult:
         if not task_instruction or not task_instruction.strip():
-            raise AgentRunnerError(
-                "Task instruction cannot be empty."
-            )
+            raise AgentRunnerError("Task instruction cannot be empty.")
 
         messages = self.agent.build_messages(task_instruction)
 
@@ -104,22 +98,24 @@ class AgentRunner:
             for call in response.tool_calls:
                 function = call["function"]
 
-                assistant_tool_calls.append({
-                    "id": call.get("id"),
-                    "type": "function",
-                    "function": {
-                        "name": function["name"],
-                        "arguments": json.dumps(
-                            function["arguments"]
-                        ),
-                    },
-                })
+                assistant_tool_calls.append(
+                    {
+                        "id": call.get("id"),
+                        "type": "function",
+                        "function": {
+                            "name": function["name"],
+                            "arguments": json.dumps(function["arguments"]),
+                        },
+                    }
+                )
 
-            messages.append({
-                "role": "assistant",
-                "content": response.content or None,
-                "tool_calls": assistant_tool_calls,
-            })
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": response.content or None,
+                    "tool_calls": assistant_tool_calls,
+                }
+            )
 
             for call in response.tool_calls:
                 function = call["function"]
@@ -131,13 +127,15 @@ class AgentRunner:
                     arguments=arguments,
                 )
 
-                executed_calls.append({
-                    "tool_name": tool_name,
-                    "arguments": arguments,
-                    "success": result.success,
-                    "execution_time": result.execution_time,
-                    "error": result.error,
-                })
+                executed_calls.append(
+                    {
+                        "tool_name": tool_name,
+                        "arguments": arguments,
+                        "success": result.success,
+                        "execution_time": result.execution_time,
+                        "error": result.error,
+                    }
+                )
 
                 tool_output = {
                     "success": result.success,
@@ -145,20 +143,20 @@ class AgentRunner:
                     "error": result.error,
                 }
 
-                messages.append({
-                    "role": "tool",
-                    "tool_call_id": call.get("id"),
-                    "content": json.dumps(
-                        tool_output,
-                        default=str,
-                    ),
-                })
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": call.get("id"),
+                        "content": json.dumps(
+                            tool_output,
+                            default=str,
+                        ),
+                    }
+                )
 
         self.agent.conversation_history = messages
 
-        logger.warning(
-            "Agent reached its maximum iteration limit."
-        )
+        logger.warning("Agent reached its maximum iteration limit.")
 
         return AgentRunResult(
             task_instruction=task_instruction,

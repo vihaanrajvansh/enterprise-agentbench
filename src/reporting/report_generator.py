@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 from typing import Any
@@ -21,9 +20,7 @@ class ReportGenerator:
         report: dict[str, Any],
     ) -> None:
         if not isinstance(report, dict):
-            raise ReportGeneratorError(
-                "Report data must be a dictionary."
-            )
+            raise ReportGeneratorError("Report data must be a dictionary.")
 
         required_fields = {
             "experiment_id",
@@ -54,14 +51,10 @@ class ReportGenerator:
             filename = f"{report['experiment_id']}.json"
 
         if Path(filename).name != filename:
-            raise ReportGeneratorError(
-                "Filename must not contain directory paths."
-            )
+            raise ReportGeneratorError("Filename must not contain directory paths.")
 
         if not filename.endswith(".json"):
-            raise ReportGeneratorError(
-                "JSON report filename must end with .json."
-            )
+            raise ReportGeneratorError("JSON report filename must end with .json.")
 
         output_path = self.output_directory / filename
 
@@ -79,9 +72,7 @@ class ReportGenerator:
                 )
 
         except OSError as exc:
-            raise ReportGeneratorError(
-                f"Could not save JSON report: {exc}"
-            ) from exc
+            raise ReportGeneratorError(f"Could not save JSON report: {exc}") from exc
 
         return output_path
 
@@ -96,14 +87,10 @@ class ReportGenerator:
             filename = f"{report['experiment_id']}.txt"
 
         if Path(filename).name != filename:
-            raise ReportGeneratorError(
-                "Filename must not contain directory paths."
-            )
+            raise ReportGeneratorError("Filename must not contain directory paths.")
 
         if not filename.endswith(".txt"):
-            raise ReportGeneratorError(
-                "Text report filename must end with .txt."
-            )
+            raise ReportGeneratorError("Text report filename must end with .txt.")
 
         metrics = report["metrics"]
 
@@ -118,36 +105,35 @@ class ReportGenerator:
             f"Total tasks: {report['total_tasks']}",
             f"Successful tasks: {report['successful_tasks']}",
             f"Failed tasks: {report['failed_tasks']}",
-            "Average execution time: "
-            f"{report['average_execution_time']} seconds",
+            f"Average execution time: {report['average_execution_time']} seconds",
             "",
             "BENCHMARK METRICS",
             "-" * 40,
         ]
 
         for metric_name, metric_value in metrics.items():
-            lines.append(
-                f"{metric_name}: {metric_value}"
-            )
+            lines.append(f"{metric_name}: {metric_value}")
 
-        lines.extend([
-            "",
-            "INDIVIDUAL TASK RESULTS",
-            "-" * 40,
-        ])
+        lines.extend(
+            [
+                "",
+                "INDIVIDUAL TASK RESULTS",
+                "-" * 40,
+            ]
+        )
 
         for task in report["task_results"]:
-            lines.extend([
-                f"Task ID: {task.get('task_id', 'Unknown')}",
-                f"Category: {task.get('category', 'Unknown')}",
-                f"Difficulty: {task.get('difficulty', 'Unknown')}",
-                f"Completed: {task.get('completed', False)}",
-                "Execution time: "
-                f"{task.get('execution_time', 0)} seconds",
-                "Termination reason: "
-                f"{task.get('termination_reason', 'Unknown')}",
-                "",
-            ])
+            lines.extend(
+                [
+                    f"Task ID: {task.get('task_id', 'Unknown')}",
+                    f"Category: {task.get('category', 'Unknown')}",
+                    f"Difficulty: {task.get('difficulty', 'Unknown')}",
+                    f"Completed: {task.get('completed', False)}",
+                    f"Execution time: {task.get('execution_time', 0)} seconds",
+                    f"Termination reason: {task.get('termination_reason', 'Unknown')}",
+                    "",
+                ]
+            )
 
         output_path = self.output_directory / filename
 
@@ -158,8 +144,6 @@ class ReportGenerator:
             )
 
         except OSError as exc:
-            raise ReportGeneratorError(
-                f"Could not save text report: {exc}"
-            ) from exc
+            raise ReportGeneratorError(f"Could not save text report: {exc}") from exc
 
         return output_path

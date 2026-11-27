@@ -1,10 +1,9 @@
-
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from src.environment.business_state import Base, Customer
+from src.environment.business_state import Base
 from src.environment.customer_service import (
     CustomerNotFoundError,
     CustomerService,
@@ -46,7 +45,7 @@ def test_create_customer(customer_service):
     customer = customer_service.create_customer(
         name="Test Customer",
         email="customer@example.com",
-        phone="08012345678",
+        phone="+91 98765 43210",
     )
 
     assert customer.id is not None
@@ -58,12 +57,10 @@ def test_get_customer_by_email(customer_service):
     customer_service.create_customer(
         name="Test Customer",
         email="customer@example.com",
-        phone="08012345678",
+        phone="+91 98765 43210",
     )
 
-    customer = customer_service.get_customer_by_email(
-        "customer@example.com"
-    )
+    customer = customer_service.get_customer_by_email("customer@example.com")
 
     assert customer is not None
     assert customer.name == "Test Customer"
@@ -73,14 +70,14 @@ def test_duplicate_customer_email(customer_service):
     customer_service.create_customer(
         name="Test Customer",
         email="customer@example.com",
-        phone="08012345678",
+        phone="+91 98765 43210",
     )
 
     with pytest.raises(DuplicateCustomerError):
         customer_service.create_customer(
             name="Another Customer",
             email="customer@example.com",
-            phone="08087654321",
+            phone="+91 91234 56780",
         )
 
 
@@ -88,7 +85,7 @@ def test_update_customer(customer_service):
     customer = customer_service.create_customer(
         name="Test Customer",
         email="customer@example.com",
-        phone="08012345678",
+        phone="+91 98765 43210",
     )
 
     updated = customer_service.update_customer(
@@ -103,12 +100,10 @@ def test_deactivate_customer(customer_service):
     customer = customer_service.create_customer(
         name="Test Customer",
         email="customer@example.com",
-        phone="08012345678",
+        phone="+91 98765 43210",
     )
 
-    deactivated = customer_service.deactivate_customer(
-        customer.id
-    )
+    deactivated = customer_service.deactivate_customer(customer.id)
 
     assert deactivated.is_active is False
 

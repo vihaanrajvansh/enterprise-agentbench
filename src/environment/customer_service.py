@@ -6,7 +6,6 @@ from sqlalchemy.orm import Session, selectinload
 
 from src.environment.business_state import Customer, Order
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -41,14 +40,10 @@ class CustomerService:
         customer_number: str,
     ) -> None:
         if not full_name.strip():
-            raise InvalidCustomerDataError(
-                "Customer name cannot be empty."
-            )
+            raise InvalidCustomerDataError("Customer name cannot be empty.")
 
         if not customer_number.strip():
-            raise InvalidCustomerDataError(
-                "Customer number cannot be empty."
-            )
+            raise InvalidCustomerDataError("Customer number cannot be empty.")
 
         normalized_email = email.strip().lower()
 
@@ -57,9 +52,7 @@ class CustomerService:
             or "@" not in normalized_email
             or "." not in normalized_email.split("@")[-1]
         ):
-            raise InvalidCustomerDataError(
-                "A valid customer email is required."
-            )
+            raise InvalidCustomerDataError("A valid customer email is required.")
 
     def create_customer(
         self,
@@ -84,7 +77,9 @@ class CustomerService:
             raise InvalidCustomerDataError("A valid customer email is required.")
 
         if customer_number is None:
-            customer_number = f"CUST-{email.strip().lower().replace('@', '-').replace('.', '-')}"
+            customer_number = (
+                f"CUST-{email.strip().lower().replace('@', '-').replace('.', '-')}"
+            )
         self._validate_customer_data(
             full_name,
             email,
@@ -109,21 +104,16 @@ class CustomerService:
         except IntegrityError as exc:
             self.db.rollback()
             raise DuplicateCustomerError(
-                "A customer with this email or customer number "
-                "already exists."
+                "A customer with this email or customer number already exists."
             ) from exc
 
         except SQLAlchemyError as exc:
             self.db.rollback()
             logger.exception("Failed to create customer.")
-            raise CustomerServiceError(
-                "Unable to create customer."
-            ) from exc
+            raise CustomerServiceError("Unable to create customer.") from exc
 
     def get_customer_by_id(self, customer_id: int) -> Customer:
-        statement = select(Customer).where(
-            Customer.id == customer_id
-        )
+        statement = select(Customer).where(Customer.id == customer_id)
 
         customer = self.db.scalar(statement)
 
@@ -159,9 +149,7 @@ class CustomerService:
         customer = self.db.scalar(statement)
 
         if customer is None:
-            raise CustomerNotFoundError(
-                f"Customer {customer_number} was not found."
-            )
+            raise CustomerNotFoundError(f"Customer {customer_number} was not found.")
 
         return customer
 
@@ -171,16 +159,12 @@ class CustomerService:
         limit: int = 20,
     ) -> list[Customer]:
         if limit < 1 or limit > 100:
-            raise InvalidCustomerDataError(
-                "Search limit must be between 1 and 100."
-            )
+            raise InvalidCustomerDataError("Search limit must be between 1 and 100.")
 
         term = search_term.strip()
 
         if not term:
-            raise InvalidCustomerDataError(
-                "Search term cannot be empty."
-            )
+            raise InvalidCustomerDataError("Search term cannot be empty.")
 
         pattern = f"%{term}%"
 
@@ -219,17 +203,13 @@ class CustomerService:
 
         if full_name is not None:
             if not full_name.strip():
-                raise InvalidCustomerDataError(
-                    "Customer name cannot be empty."
-                )
+                raise InvalidCustomerDataError("Customer name cannot be empty.")
 
             customer.full_name = full_name.strip()
 
         if email is not None:
             if not email.strip():
-                raise InvalidCustomerDataError(
-                    "Customer email cannot be empty."
-                )
+                raise InvalidCustomerDataError("Customer email cannot be empty.")
 
             normalized_email = self._normalize_email(email)
 
@@ -237,9 +217,7 @@ class CustomerService:
                 "@" not in normalized_email
                 or "." not in normalized_email.split("@")[-1]
             ):
-                raise InvalidCustomerDataError(
-                    "A valid customer email is required."
-                )
+                raise InvalidCustomerDataError("A valid customer email is required.")
 
             customer.email = normalized_email
 
@@ -264,9 +242,7 @@ class CustomerService:
         except SQLAlchemyError as exc:
             self.db.rollback()
             logger.exception("Failed to update customer.")
-            raise CustomerServiceError(
-                "Unable to update customer."
-            ) from exc
+            raise CustomerServiceError("Unable to update customer.") from exc
 
     def deactivate_customer(self, customer_id: int) -> Customer:
         customer = self.get_customer_by_id(customer_id)
@@ -285,9 +261,7 @@ class CustomerService:
         except SQLAlchemyError as exc:
             self.db.rollback()
             logger.exception("Failed to deactivate customer.")
-            raise CustomerServiceError(
-                "Unable to deactivate customer."
-            ) from exc
+            raise CustomerServiceError("Unable to deactivate customer.") from exc
 
     def get_customer_order_history(
         self,

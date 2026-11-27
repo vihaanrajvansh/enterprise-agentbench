@@ -1,4 +1,3 @@
-
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any
@@ -29,19 +28,13 @@ class BaseAgent(ABC):
         max_iterations: int = 10,
     ):
         if not model_name or not model_name.strip():
-            raise AgentConfigurationError(
-                "Model name cannot be empty."
-            )
+            raise AgentConfigurationError("Model name cannot be empty.")
 
         if not system_prompt or not system_prompt.strip():
-            raise AgentConfigurationError(
-                "System prompt cannot be empty."
-            )
+            raise AgentConfigurationError("System prompt cannot be empty.")
 
         if max_iterations < 1:
-            raise AgentConfigurationError(
-                "Maximum iterations must be at least 1."
-            )
+            raise AgentConfigurationError("Maximum iterations must be at least 1.")
 
         self.model_name = model_name
         self.system_prompt = system_prompt
@@ -67,9 +60,7 @@ class BaseAgent(ABC):
         conversation_history: list[dict[str, Any]] | None = None,
     ) -> list[dict[str, Any]]:
         if not task_instruction or not task_instruction.strip():
-            raise AgentError(
-                "Task instruction cannot be empty."
-            )
+            raise AgentError("Task instruction cannot be empty.")
 
         messages = [
             {
@@ -81,10 +72,12 @@ class BaseAgent(ABC):
         if conversation_history:
             messages.extend(conversation_history)
 
-        messages.append({
-            "role": "user",
-            "content": task_instruction,
-        })
+        messages.append(
+            {
+                "role": "user",
+                "content": task_instruction,
+            }
+        )
 
         return messages
 

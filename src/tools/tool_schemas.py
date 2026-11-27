@@ -1,4 +1,3 @@
-
 from typing import Any
 
 
@@ -15,7 +14,7 @@ def build_tool_schema(
         raise ValueError("Tool description cannot be empty.")
 
     if not isinstance(properties, dict):
-        raise ValueError("Properties must be a dictionary.")
+        raise TypeError("Properties must be a dictionary.")
 
     required = required or []
 
@@ -23,8 +22,7 @@ def build_tool_schema(
 
     if unknown_fields:
         raise ValueError(
-            "Required fields are missing from properties: "
-            f"{sorted(unknown_fields)}"
+            f"Required fields are missing from properties: {sorted(unknown_fields)}"
         )
 
     return {

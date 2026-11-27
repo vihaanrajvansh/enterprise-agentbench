@@ -9,7 +9,6 @@ from src.tools.tool_registry import (
     ToolRegistry,
 )
 
-
 logger = logging.getLogger(__name__)
 
 

@@ -1,6 +1,6 @@
-
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
 
 class ToolRegistryError(Exception):
@@ -30,10 +30,10 @@ class ToolDefinition:
             raise ValueError("Tool description cannot be empty.")
 
         if not isinstance(self.parameters, dict):
-            raise ValueError("Tool parameters must be a dictionary.")
+            raise TypeError("Tool parameters must be a dictionary.")
 
         if not callable(self.handler):
-            raise ValueError("Tool handler must be callable.")
+            raise TypeError("Tool handler must be callable.")
 
 
 class ToolRegistry:
@@ -42,9 +42,7 @@ class ToolRegistry:
 
     def register(self, tool: ToolDefinition) -> None:
         if not isinstance(tool, ToolDefinition):
-            raise TypeError(
-                "Only ToolDefinition instances can be registered."
-            )
+            raise TypeError("Only ToolDefinition instances can be registered.")
 
         if tool.name in self._tools:
             raise ToolAlreadyRegisteredError(
@@ -57,17 +55,13 @@ class ToolRegistry:
         tool = self._tools.get(name)
 
         if tool is None:
-            raise ToolNotFoundError(
-                f"Tool '{name}' is not registered."
-            )
+            raise ToolNotFoundError(f"Tool '{name}' is not registered.")
 
         return tool
 
     def unregister(self, name: str) -> None:
         if name not in self._tools:
-            raise ToolNotFoundError(
-                f"Tool '{name}' is not registered."
-            )
+            raise ToolNotFoundError(f"Tool '{name}' is not registered.")
 
         del self._tools[name]
 

@@ -1,4 +1,3 @@
-
 import json
 import os
 from typing import Any
@@ -30,9 +29,7 @@ class ModelAdapter:
     ):
         self.model_name = model_name
         self.api_key = api_key or os.getenv("QWEN_API_KEY")
-        self.base_url = (
-            base_url or os.getenv("QWEN_BASE_URL")
-        )
+        self.base_url = base_url or os.getenv("QWEN_BASE_URL")
 
         if not self.model_name.strip():
             raise ValueError("Model name cannot be empty.")
@@ -72,9 +69,7 @@ class ModelAdapter:
             raise ValueError("Messages cannot be empty.")
 
         if not 0.0 <= temperature <= 2.0:
-            raise ValueError(
-                "Temperature must be between 0.0 and 2.0."
-            )
+            raise ValueError("Temperature must be between 0.0 and 2.0.")
 
         if max_tokens < 1:
             raise ValueError("max_tokens must be positive.")
@@ -99,20 +94,14 @@ class ModelAdapter:
             response.raise_for_status()
 
         except httpx.TimeoutException as exc:
-            raise ModelAPIError(
-                "The model API request timed out."
-            ) from exc
+            raise ModelAPIError("The model API request timed out.") from exc
 
         except httpx.HTTPStatusError as exc:
             status_code = exc.response.status_code
-            raise ModelAPIError(
-                f"Model API returned HTTP {status_code}."
-            ) from exc
+            raise ModelAPIError(f"Model API returned HTTP {status_code}.") from exc
 
         except httpx.RequestError as exc:
-            raise ModelAPIError(
-                "Could not connect to the model API."
-            ) from exc
+            raise ModelAPIError("Could not connect to the model API.") from exc
 
         try:
             data = response.json()
@@ -128,9 +117,7 @@ class ModelAdapter:
         raw_tool_calls = message.get("tool_calls") or []
 
         if not isinstance(content, str):
-            raise ModelResponseError(
-                "Model response content must be a string."
-            )
+            raise ModelResponseError("Model response content must be a string.")
 
         tool_calls = []
 
@@ -143,18 +130,18 @@ class ModelAdapter:
                     arguments = json.loads(arguments)
 
                 if not isinstance(arguments, dict):
-                    raise ValueError(
-                        "Tool arguments must be a JSON object."
-                    )
+                    raise TypeError("Tool arguments must be a JSON object.")
 
-                tool_calls.append({
-                    "id": call.get("id"),
-                    "type": call.get("type", "function"),
-                    "function": {
-                        "name": function["name"],
-                        "arguments": arguments,
-                    },
-                })
+                tool_calls.append(
+                    {
+                        "id": call.get("id"),
+                        "type": call.get("type", "function"),
+                        "function": {
+                            "name": function["name"],
+                            "arguments": arguments,
+                        },
+                    }
+                )
 
             except (KeyError, TypeError, ValueError) as exc:
                 raise ModelResponseError(

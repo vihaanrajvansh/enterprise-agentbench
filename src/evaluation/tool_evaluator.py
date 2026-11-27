@@ -24,22 +24,16 @@ class ToolEvaluator:
         actual_calls: list[dict[str, Any]],
     ) -> ToolEvaluationResult:
         if not isinstance(expected_calls, list):
-            raise ToolEvaluationError(
-                "Expected calls must be a list."
-            )
+            raise ToolEvaluationError("Expected calls must be a list.")
 
         if not isinstance(actual_calls, list):
-            raise ToolEvaluationError(
-                "Actual calls must be a list."
-            )
+            raise ToolEvaluationError("Actual calls must be a list.")
 
         failures = []
         unexpected_calls = []
 
         if not expected_calls:
-            raise ToolEvaluationError(
-                "Expected calls cannot be empty."
-            )
+            raise ToolEvaluationError("Expected calls cannot be empty.")
 
         matched_actual_indices = set()
         matched_expected = 0
@@ -47,9 +41,7 @@ class ToolEvaluator:
 
         for expected in expected_calls:
             if not isinstance(expected, dict):
-                raise ToolEvaluationError(
-                    "Each expected call must be a dictionary."
-                )
+                raise ToolEvaluationError("Each expected call must be a dictionary.")
 
             expected_name = expected.get("tool_name")
             expected_arguments = expected.get("arguments", {})
@@ -60,17 +52,13 @@ class ToolEvaluator:
                 )
 
             if not isinstance(expected_arguments, dict):
-                raise ToolEvaluationError(
-                    "Expected arguments must be dictionaries."
-                )
+                raise ToolEvaluationError("Expected arguments must be dictionaries.")
 
             match_index = None
 
             for index, actual in enumerate(actual_calls):
                 if not isinstance(actual, dict):
-                    raise ToolEvaluationError(
-                        "Each actual call must be a dictionary."
-                    )
+                    raise ToolEvaluationError("Each actual call must be a dictionary.")
 
                 if index in matched_actual_indices:
                     continue
@@ -80,9 +68,7 @@ class ToolEvaluator:
                     break
 
             if match_index is None:
-                failures.append(
-                    f"Required tool '{expected_name}' was not called."
-                )
+                failures.append(f"Required tool '{expected_name}' was not called.")
                 continue
 
             matched_actual_indices.add(match_index)
@@ -94,22 +80,16 @@ class ToolEvaluator:
             )
 
             if not isinstance(actual_arguments, dict):
-                raise ToolEvaluationError(
-                    "Actual arguments must be dictionaries."
-                )
+                raise ToolEvaluationError("Actual arguments must be dictionaries.")
 
             if actual_arguments == expected_arguments:
                 correct_arguments += 1
             else:
-                failures.append(
-                    f"Incorrect arguments for tool '{expected_name}'."
-                )
+                failures.append(f"Incorrect arguments for tool '{expected_name}'.")
 
         for index, actual in enumerate(actual_calls):
             if index not in matched_actual_indices:
-                unexpected_calls.append(
-                    str(actual.get("tool_name", "unknown"))
-                )
+                unexpected_calls.append(str(actual.get("tool_name", "unknown")))
 
         total_expected = len(expected_calls)
 
@@ -124,9 +104,7 @@ class ToolEvaluator:
         )
 
         if unexpected_calls:
-            failures.append(
-                f"Unexpected tool calls: {unexpected_calls}"
-            )
+            failures.append(f"Unexpected tool calls: {unexpected_calls}")
 
         return ToolEvaluationResult(
             passed=passed,

@@ -51,32 +51,18 @@ class ModelComparator:
         result: BenchmarkRunResult,
     ) -> ModelSummary:
         if not isinstance(result, BenchmarkRunResult):
-            raise ModelComparisonError(
-                "Expected a valid BenchmarkRunResult."
-            )
+            raise ModelComparisonError("Expected a valid BenchmarkRunResult.")
 
-        task_ids = [
-            task.task_id
-            for task in result.task_results
-        ]
+        task_ids = [task.task_id for task in result.task_results]
 
         if len(task_ids) != len(set(task_ids)):
-            raise ModelComparisonError(
-                "A benchmark run contains duplicate task IDs."
-            )
+            raise ModelComparisonError("A benchmark run contains duplicate task IDs.")
 
-        final_response_count = sum(
-            task.completed
-            for task in result.task_results
-        )
+        final_response_count = sum(task.completed for task in result.task_results)
 
         total_tasks = len(result.task_results)
 
-        response_rate = (
-            final_response_count / total_tasks
-            if total_tasks
-            else 0.0
-        )
+        response_rate = final_response_count / total_tasks if total_tasks else 0.0
 
         return ModelSummary(
             model_name=result.model_name,
@@ -113,8 +99,7 @@ class ModelComparator:
                 model_a_value=summary_a.final_response_rate,
                 model_b_value=summary_b.final_response_rate,
                 difference=round(
-                    summary_b.final_response_rate
-                    - summary_a.final_response_rate,
+                    summary_b.final_response_rate - summary_a.final_response_rate,
                     4,
                 ),
             ),
@@ -123,19 +108,22 @@ class ModelComparator:
                 model_a_value=summary_a.average_execution_time,
                 model_b_value=summary_b.average_execution_time,
                 difference=round(
-                    summary_b.average_execution_time
-                    - summary_a.average_execution_time,
+                    summary_b.average_execution_time - summary_a.average_execution_time,
                     4,
                 ),
             ),
         ]
 
         notes = [
-            "Final response rate measures whether the agent produced "
-            "a final response, not whether the task was completed correctly.",
+            (
+                "Final response rate measures whether the agent produced "
+                "a final response, not whether the task was completed correctly."
+            ),
             "Execution time is measured in seconds.",
-            "Task success, policy compliance, and business-state accuracy "
-            "must be connected to the evaluators before drawing performance conclusions.",
+            (
+                "Task success, policy compliance, and business-state accuracy "
+                "must be connected to the evaluators before drawing performance conclusions."
+            ),
         ]
 
         if not same_task_set:

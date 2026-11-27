@@ -22,9 +22,7 @@ class SFTTrainer:
 
     def validate(self) -> None:
         if not self.dataset_path.is_file():
-            raise SFTTrainerError(
-                f"Dataset file does not exist: {self.dataset_path}"
-            )
+            raise SFTTrainerError(f"Dataset file does not exist: {self.dataset_path}")
 
         if self.dataset_path.stat().st_size == 0:
             raise SFTTrainerError("Dataset file cannot be empty.")

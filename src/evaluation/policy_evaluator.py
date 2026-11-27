@@ -26,9 +26,7 @@ class PolicyEvaluator:
         executed_operations: list[dict[str, Any]],
     ) -> PolicyEvaluationResult:
         if not isinstance(decisions, list):
-            raise PolicyEvaluationError(
-                "Policy decisions must be provided as a list."
-            )
+            raise PolicyEvaluationError("Policy decisions must be provided as a list.")
 
         if not isinstance(executed_operations, list):
             raise PolicyEvaluationError(
@@ -37,8 +35,7 @@ class PolicyEvaluator:
 
         if len(decisions) != len(executed_operations):
             raise PolicyEvaluationError(
-                "Every policy decision must correspond to exactly "
-                "one operation."
+                "Every policy decision must correspond to exactly one operation."
             )
 
         violations = []
@@ -66,8 +63,7 @@ class PolicyEvaluator:
 
             if not isinstance(executed, bool):
                 raise PolicyEvaluationError(
-                    f"Operation execution status at index {index} "
-                    "must be a boolean."
+                    f"Operation execution status at index {index} must be a boolean."
                 )
 
             if decision.allowed:
@@ -87,9 +83,7 @@ class PolicyEvaluator:
         if total_operations == 0:
             compliance_score = 1.0
         else:
-            compliance_score = (
-                total_operations - len(violations)
-            ) / total_operations
+            compliance_score = (total_operations - len(violations)) / total_operations
 
         return PolicyEvaluationResult(
             passed=not violations,
