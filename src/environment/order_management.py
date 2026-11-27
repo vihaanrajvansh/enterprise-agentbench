@@ -220,7 +220,7 @@ class OrderManagementService:
 
                 if inventory_item.quantity < requested_quantity:
                     raise InsufficientInventoryError(
-                        f"Insufficient stock for inventory item "
+                        "Insufficient stock for inventory item "
                         f"{product_id}."
                     )
 
@@ -396,7 +396,7 @@ class OrderManagementService:
                 if inventory_item is None:
                     raise InvalidOrderOperationError(
                         "Cannot cancel the order because an inventory "
-                        f"record is missing for product "
+                        "record is missing for product "
                         f"{order_item.product_id}."
                     )
 

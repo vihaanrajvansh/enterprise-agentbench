@@ -23,7 +23,7 @@ def build_tool_schema(
 
     if unknown_fields:
         raise ValueError(
-            f"Required fields are missing from properties: "
+            "Required fields are missing from properties: "
             f"{sorted(unknown_fields)}"
         )
 

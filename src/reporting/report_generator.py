@@ -118,7 +118,7 @@ class ReportGenerator:
             f"Total tasks: {report['total_tasks']}",
             f"Successful tasks: {report['successful_tasks']}",
             f"Failed tasks: {report['failed_tasks']}",
-            f"Average execution time: "
+            "Average execution time: "
             f"{report['average_execution_time']} seconds",
             "",
             "BENCHMARK METRICS",
@@ -142,9 +142,9 @@ class ReportGenerator:
                 f"Category: {task.get('category', 'Unknown')}",
                 f"Difficulty: {task.get('difficulty', 'Unknown')}",
                 f"Completed: {task.get('completed', False)}",
-                f"Execution time: "
+                "Execution time: "
                 f"{task.get('execution_time', 0)} seconds",
-                f"Termination reason: "
+                "Termination reason: "
                 f"{task.get('termination_reason', 'Unknown')}",
                 "",
             ])
